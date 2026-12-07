@@ -1,10 +1,15 @@
 const fs = require("fs");
 const path = require("path");
 const { Pool } = require("pg");
-const initSqlJs = require("sql.js");
 
-const DATABASE_URL = (process.env.DATABASE_URL || "").trim();
+const DATABASE_URL = (
+  process.env.DATABASE_URL ||
+  process.env.POSTGRES_URL ||
+  process.env.NEON_DATABASE_URL ||
+  ""
+).trim();
 const USE_POSTGRES = Boolean(DATABASE_URL);
+const IS_VERCEL = Boolean(process.env.VERCEL);
 
 const DATA_DIR = path.join(__dirname, "data");
 const DB_PATH = path.join(DATA_DIR, "memories.db");
@@ -15,7 +20,9 @@ let initPromise = null;
 let writeQueue = Promise.resolve();
 
 function getDbMode() {
-  return USE_POSTGRES ? "postgres" : "sqlite";
+  if (USE_POSTGRES) return "postgres";
+  if (IS_VERCEL) return "unconfigured";
+  return "sqlite";
 }
 
 function shouldUseSsl(connectionString) {
@@ -50,7 +57,7 @@ function normalizePayload(payload) {
 }
 
 /**
- * Initialize PostgreSQL (when DATABASE_URL is set) or local SQLite via sql.js.
+ * Initialize PostgreSQL (when DATABASE_URL / POSTGRES_URL is set) or local SQLite via sql.js.
  */
 async function initDb() {
   if (initPromise) return initPromise;
@@ -80,6 +87,16 @@ async function initDb() {
       );
       return pgPool;
     }
+
+    if (IS_VERCEL) {
+      const err = new Error(
+        "قاعدة البيانات غير مربوطة على Vercel. أضف متغير DATABASE_URL (من Neon) في إعدادات المشروع ثم اعمل Redeploy."
+      );
+      err.code = "DB_NOT_CONFIGURED";
+      throw err;
+    }
+
+    const initSqlJs = require("sql.js");
 
     if (!fs.existsSync(DATA_DIR)) {
       fs.mkdirSync(DATA_DIR, { recursive: true });

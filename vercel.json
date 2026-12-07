@@ -1,0 +1,9 @@
+{
+  "version": 2,
+  "rewrites": [
+    { "source": "/api/(.*)", "destination": "/api/index" },
+    { "source": "/memories", "destination": "/memories.html" },
+    { "source": "/dashboard", "destination": "/memories.html" },
+    { "source": "/dashboard.html", "destination": "/memories.html" }
+  ]
+}

@@ -1,3 +1,4 @@
+const fs = require("fs");
 const path = require("path");
 const express = require("express");
 const cors = require("cors");
@@ -12,7 +13,9 @@ const {
 
 const app = express();
 const PORT = Number(process.env.PORT) || 3000;
-const PUBLIC_DIR = path.join(__dirname, "public");
+const PUBLIC_DIR = fs.existsSync(path.join(__dirname, "public", "index.html"))
+  ? path.join(__dirname, "public")
+  : __dirname;
 
 app.set("trust proxy", 1);
 app.use(cors());
@@ -112,18 +115,25 @@ app.delete("/api/memories", async (req, res, next) => {
 
 app.use((err, req, res, next) => {
   console.error(err);
+  if (err && err.code === "DB_NOT_CONFIGURED") {
+    return res.status(503).json({ error: err.message });
+  }
   res.status(500).json({ error: "حدث خطأ في السيرفر." });
 });
 
-initDb()
-  .then(() => {
-    app.listen(PORT, () => {
-      console.log(`Server running at http://localhost:${PORT}`);
-      console.log(`Main page:     http://localhost:${PORT}/`);
-      console.log(`Memories page: http://localhost:${PORT}/memories`);
+if (require.main === module) {
+  initDb()
+    .then(() => {
+      app.listen(PORT, () => {
+        console.log(`Server running at http://localhost:${PORT}`);
+        console.log(`Main page:     http://localhost:${PORT}/`);
+        console.log(`Memories page: http://localhost:${PORT}/memories`);
+      });
+    })
+    .catch((err) => {
+      console.error("Failed to initialize database:", err);
+      process.exit(1);
     });
-  })
-  .catch((err) => {
-    console.error("Failed to initialize database:", err);
-    process.exit(1);
-  });
+}
+
+module.exports = app;
