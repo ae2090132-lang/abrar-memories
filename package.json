@@ -1,0 +1,18 @@
+{
+  "name": "abrar-birthday-memories",
+  "version": "1.0.0",
+  "description": "Backend and Database (PostgreSQL / SQLite) for Abrar's Birthday Memories pages",
+  "main": "server.js",
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "express": "^4.21.2",
+    "pg": "^8.13.1",
+    "sql.js": "^1.12.0"
+  }
+}
