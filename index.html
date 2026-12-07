@@ -1,0 +1,397 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>عيد ميلاد سعيد يا Abrar</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&display=swap">
+<style>
+:root{
+  --bg:#1a0620; --bg2:#3a0f45; --card:rgba(255,255,255,.06); --line:rgba(255,255,255,.12);
+  --fg:#fff0fa; --mute:#d9a7cf; --accent:#ff3cac; --accent2:#c77dff; --danger:#ff8a8a;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html,body{margin:0}
+body{font-family:'Cairo',system-ui,sans-serif;background:#12041a;color:var(--fg);min-height:100vh;line-height:1.6;position:relative;overflow-x:hidden}
+.bg{position:fixed;inset:0;z-index:-1;pointer-events:none;background:
+  radial-gradient(900px 620px at 50% -8%,rgba(255,60,172,.55),rgba(160,40,200,.35) 45%,transparent 72%),
+  radial-gradient(700px 500px at 100% 100%,rgba(190,60,230,.32),transparent 70%),
+  linear-gradient(180deg,#5a1166 0%,#2a0a3a 45%,#12041a 100%)}
+.bg::after{content:"";position:absolute;inset:0;box-shadow:inset 0 0 220px 40px rgba(0,0,0,.65)}
+.orb{position:absolute;border-radius:50%;filter:blur(60px);opacity:.35;animation:fl 14s ease-in-out infinite}
+.o1{width:320px;height:320px;background:#ff4fc3;top:12%;inset-inline-start:-80px}
+.o2{width:260px;height:260px;background:#9b5cff;bottom:8%;inset-inline-end:-60px;animation-delay:-7s}
+@keyframes fl{50%{transform:translateY(-30px) scale(1.08)}}
+.wrap{max-width:1000px;margin:0 auto;padding:32px max(16px,env(safe-area-inset-left)) 48px max(16px,env(safe-area-inset-right))}
+.hero{text-align:center;display:flex;flex-direction:column;align-items:center;gap:8px;margin-bottom:28px}
+h1 .t{font-size:clamp(30px,6.5vw,48px);font-weight:800;text-wrap:balance;background:linear-gradient(90deg,#fff,#ffb3e6 40%,#ff3cac 70%,#c77dff);-webkit-background-clip:text;background-clip:text;color:transparent}
+h1{margin:0;font-size:clamp(30px,6.5vw,48px);font-weight:800;text-wrap:balance}
+.sub{margin:0;color:var(--mute);max-width:46ch}
+.titlerow{display:flex;align-items:center;justify-content:center;gap:18px;flex-wrap:wrap}
+.photo{margin-top:0;flex:none;width:120px;height:120px;border-radius:50%;border:3px solid var(--accent);display:grid;place-items:center;overflow:hidden;background:rgba(255,60,172,.08);color:var(--mute);font-size:14px;box-shadow:0 0 40px rgba(255,60,172,.5),0 0 0 6px rgba(199,125,255,.18)}
+.photo img{width:100%;height:100%;object-fit:cover}
+.linkpick{color:#ffb3e6;cursor:pointer;font-size:14px;margin:6px 0 0}
+.linkpick:hover{text-decoration:underline}
+.tiny{margin:0;color:var(--mute);font-size:12px;max-width:62ch}
+.you{width:52px;height:46px;border-radius:12px;background:rgba(255,60,172,.18);display:grid;place-items:center;color:#ffb3e6;font-weight:800;overflow:hidden;flex:none}
+.you img{width:100%;height:100%;object-fit:cover}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:start}
+@media(max-width:760px){.grid{grid-template-columns:1fr}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px;backdrop-filter:blur(8px);min-width:0}
+h2{margin:0 0 4px;font-size:20px}
+.row{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.row-actions{display:flex;align-items:center;gap:8px}
+.hint,.note{color:var(--mute);font-size:13px;margin:4px 0 12px}
+label{display:block;margin:14px 0 6px;font-size:14px;font-weight:600}
+input,textarea{width:100%;background:rgba(0,0,0,.28);border:1px solid var(--line);border-radius:12px;color:var(--fg);padding:11px 13px;font:inherit}
+input::placeholder,textarea::placeholder{color:#a77a9f}
+input:focus-visible,textarea:focus-visible,button:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+input[type=file]{padding:9px}
+.search{position:relative}
+.spin{position:absolute;inset-inline-end:12px;top:50%;width:16px;height:16px;margin-top:-8px;border:2px solid var(--line);border-top-color:var(--accent);border-radius:50%;animation:sp .7s linear infinite}
+@keyframes sp{to{transform:rotate(360deg)}}
+.results{list-style:none;margin:8px 0 0;padding:0;max-height:300px;overflow:auto;display:flex;flex-direction:column;gap:6px}
+.song{display:flex;align-items:center;gap:10px;background:rgba(0,0,0,.22);border:1px solid var(--line);border-radius:12px;padding:8px}
+.song img,.picked img,.mem-song img{width:46px;height:46px;border-radius:8px;object-fit:cover;background:#3a0f45;flex:none}
+.meta{display:flex;flex-direction:column;min-width:0;flex:1}
+.meta strong{font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.meta small{color:var(--mute);font-size:12px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.icon{flex:none;width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:rgba(255,60,172,.15);color:var(--fg);cursor:pointer;font-size:14px}
+.icon:hover{background:rgba(255,60,172,.3)}
+.icon.ghost{background:transparent}
+.pick{flex:none;border:1px solid var(--accent);background:transparent;color:var(--accent);border-radius:10px;padding:6px 12px;font:inherit;font-size:13px;cursor:pointer}
+.pick:hover{background:var(--accent);color:#1a0620}
+.picked{display:flex;align-items:center;gap:10px;margin-top:10px;padding:8px;border:1px solid var(--accent);border-radius:12px;background:rgba(255,60,172,.08)}
+.primary{width:100%;margin-top:18px;padding:13px;border:0;border-radius:12px;background:linear-gradient(90deg,var(--accent),var(--accent2));color:#2a0630;font:inherit;font-weight:800;cursor:pointer}
+.primary:disabled{opacity:.5;cursor:wait}
+.ghostbtn{background:transparent;border:1px solid var(--line);color:var(--fg);border-radius:10px;padding:6px 12px;font:inherit;font-size:13px;cursor:pointer;text-decoration:none}
+.ghostbtn:hover{border-color:var(--accent)}
+.preview{display:flex;align-items:center;gap:10px;margin-top:8px;color:var(--mute);font-size:13px}
+
+.memories{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:12px}
+.mem{border:1px solid var(--line);border-radius:14px;padding:12px;background:rgba(0,0,0,.2)}
+.mem-head{display:flex;align-items:center;gap:10px;margin-bottom:6px}
+.avatar{width:40px;height:40px;border-radius:50%;object-fit:cover;background:var(--accent);color:#2a0630;display:grid;place-items:center;font-weight:800;flex:none;overflow:hidden}
+.avatar img{width:100%;height:100%;object-fit:cover}
+.mem-name{font-weight:700}
+.mem-time{color:var(--mute);font-size:12px}
+.mem p{margin:6px 0 10px;white-space:pre-wrap;overflow-wrap:anywhere}
+.mem-song{display:flex;align-items:center;gap:10px;border-radius:12px;background:rgba(255,60,172,.1);padding:8px}
+.empty{color:var(--mute);text-align:center;padding:16px}
+.err{color:var(--danger)}
+@media(prefers-reduced-motion:reduce){.spin,.orb{animation:none}}
+</style>
+</head>
+<body>
+<div class="bg" aria-hidden="true"><i class="orb o1"></i><i class="orb o2"></i></div>
+<main class="wrap">
+  <header class="hero">
+    <div class="titlerow"><div class="photo" id="ownerPhoto"><span>Abrar</span></div><h1 id="title">عيد ميلاد سعيد يا Abrar</h1></div>
+    <p id="intro" class="sub"></p>
+    <label class="linkpick" for="ownerFile">اختار صورتك الأساسية من جهازك</label>
+    <input id="ownerFile" type="file" accept="image/*" hidden>
+    <p class="tiny">الصورة هنا مؤقتة في المتصفح. لو عايز تظهر لكل الزوار، ضيفها في ملفات الموقع باسم <b>owner.jpg</b> وهتظهر تلقائي.</p>
+  </header>
+
+  <div class="grid">
+    <section class="card" aria-labelledby="formTitle">
+      <h2 id="formTitle">سيبلي ذكرى 💌</h2>
+      <p class="hint">اكتب كلمتك، ضيف صورتك، واختار أغنية.</p>
+
+      <label for="name">اسمك (اختياري)</label>
+      <input id="name" type="text" maxlength="40" placeholder="اسمك أو لقبك">
+
+      <label for="photo">صورتك (اختياري)</label>
+      <input id="photo" type="file" accept="image/*">
+      <div class="preview"><span class="you" id="youTile"><img alt="" id="photoImg" hidden>You</span><span>صورتك هتظهر جنب ذكراك 💖</span></div>
+
+      <label for="msg">كلمتك من القلب</label>
+      <textarea id="msg" rows="4" maxlength="500" placeholder="اكتبلي كلمة تفضل ذكرى حلوة..."></textarea>
+
+      <label for="q">ابحث عن أغنية أو اسم المطرب 🎵</label>
+      <div class="search">
+        <input id="q" type="search" autocomplete="off" placeholder="مثال: عمرو دياب، Perfect، فيروز...">
+        <span class="spin" id="spin" hidden></span>
+      </div>
+      <ul class="results" id="results" aria-live="polite"></ul>
+
+      <div class="picked" id="picked" hidden>
+        <img id="pickedCover" alt="">
+        <div class="meta"><strong id="pickedTitle"></strong><small id="pickedArtist"></small></div>
+        <button type="button" class="icon" id="pickedPlay" aria-label="تشغيل">▶</button>
+        <button type="button" class="icon ghost" id="pickedClear" aria-label="إلغاء الأغنية">✕</button>
+      </div>
+
+      <button id="send" class="primary" type="button">إرسال المشاركة</button>
+      <p class="note" id="status" role="status"></p>
+    </section>
+
+    <section class="card" aria-labelledby="listTitle">
+      <div class="row">
+        <h2 id="listTitle">الذكريات اللي وصلت 💖</h2>
+        <div class="row-actions">
+          <a href="memories.html" class="ghostbtn">صفحة الذكريات</a>
+          <button id="refresh" class="ghostbtn" type="button">تحديث</button>
+        </div>
+      </div>
+      <p class="note" id="mode"></p>
+      <ul class="memories" id="memories"></ul>
+    </section>
+  </div>
+</main>
+<script>
+// ====== عدّل هنا بس ======
+window.SITE = {
+  name: "Abrar",                       // اسم صاحب العيد ميلاد
+  intro: "وجودك هنا هيفرق معانا. سيبلي صورة وكلمة من قلبك، وأغنية تحب أسمعها في يومي.",
+  // صورة صاحب اليوم: حط صورة باسم owner.jpg جنب index.html
+  photo: "data:image/jpeg;base64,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",
+
+  // لو سبت firebase فاضية، الموقع هيتصل أوتوماتيك بالسيرفر المحلي وقاعدة البيانات SQLite
+  firebase: {
+    apiKey: "",
+    projectId: ""
+  }
+};
+</script>
+<script>
+(() => {
+  "use strict";
+  const S = window.SITE || {};
+  const $ = (id) => document.getElementById(id);
+  const FB = S.firebase && S.firebase.apiKey && S.firebase.projectId ? S.firebase : null;
+  const API_BASE = location.protocol === "file:" ? "http://localhost:3000/api/memories" : "/api/memories";
+  const syncChannel = typeof BroadcastChannel !== "undefined" ? new BroadcastChannel("abrar_memories_sync") : null;
+
+  // ---------- الصفحة ----------
+  document.title = "عيد ميلاد سعيد يا " + (S.name || "");
+  $("title").innerHTML = '<span class="t"></span> 💖'; $("title").firstChild.textContent = "عيد ميلاد سعيد يا " + (S.name || "");
+  $("intro").textContent = S.intro || "";
+  function showOwner(src, fallback) {
+    const im = new Image(); im.alt = "";
+    im.onload = () => { const box = $("ownerPhoto"); box.textContent = ""; box.appendChild(im); };
+    im.onerror = () => { if (fallback) showOwner(fallback); };
+    im.src = src;
+  }
+  let savedOwner = ""; try { savedOwner = localStorage.getItem("owner_photo") || ""; } catch (e) {}
+  if (S.photo) showOwner(S.photo, savedOwner); else if (savedOwner) showOwner(savedOwner);
+  $("ownerFile").addEventListener("change", (e) => {
+    const f = e.target.files[0]; if (!f) return;
+    const r = new FileReader();
+    r.onload = () => { showOwner(r.result); try { localStorage.setItem("owner_photo", r.result); } catch (x) {} };
+    r.readAsDataURL(f);
+  });
+  $("mode").textContent = FB ? "" : "متصل بالسيرفر وقاعدة البيانات — أي ذكرى بتتبعت بتظهر فوراً في صفحة الذكريات ✨";
+
+  // ---------- مشغّل الصوت (واحد في كل مرة) ----------
+  const audio = new Audio();
+  audio.preload = "none";
+  let activeBtn = null;
+  const setBtn = (b, playing) => { if (b) { b.textContent = playing ? "❚❚" : "▶"; b.setAttribute("aria-label", playing ? "إيقاف" : "تشغيل"); } };
+  audio.addEventListener("ended", () => { setBtn(activeBtn, false); activeBtn = null; });
+  audio.addEventListener("error", () => { setBtn(activeBtn, false); activeBtn = null; });
+  function togglePlay(btn, url) {
+    if (!url) return;
+    if (activeBtn === btn && !audio.paused) { audio.pause(); setBtn(btn, false); return; }
+    setBtn(activeBtn, false);
+    activeBtn = btn;
+    audio.src = url;
+    audio.play().then(() => setBtn(btn, true)).catch(() => { setBtn(btn, false); status("مقدرتش أشغّل المعاينة دي، جرّب أغنية تانية.", true); });
+  }
+
+  // ---------- البحث عن الأغاني ----------
+  // JSONP عشان يشتغل حتى لو الصفحة مفتوحة من ملف على الجهاز (file://) ومن غير مشاكل CORS
+  let jid = 0;
+  function jsonp(url, param, timeout = 8000) {
+    return new Promise((resolve, reject) => {
+      const cb = "__jp" + Date.now() + "_" + (jid++);
+      const s = document.createElement("script");
+      const done = () => { clearTimeout(t); delete window[cb]; s.remove(); };
+      const t = setTimeout(() => { done(); reject(new Error("timeout")); }, timeout);
+      window[cb] = (d) => { done(); resolve(d); };
+      s.onerror = () => { done(); reject(new Error("network")); };
+      s.src = url + (url.includes("?") ? "&" : "?") + param + "=" + cb;
+      document.head.appendChild(s);
+    });
+  }
+  const art = (u) => (u || "").replace(/\/\d+x\d+bb\./, "/200x200bb.");
+
+  async function itunes(q, country) {
+    const u = "https://itunes.apple.com/search?media=music&entity=song&limit=15&country=" + country + "&term=" + encodeURIComponent(q);
+    const d = await jsonp(u, "callback");
+    return (d.results || []).filter((r) => r.previewUrl).map((r) => ({
+      id: "i" + r.trackId, title: r.trackName, artist: r.artistName, cover: art(r.artworkUrl100), preview: r.previewUrl
+    }));
+  }
+  async function deezer(q) {
+    const d = await jsonp("https://api.deezer.com/search?limit=15&q=" + encodeURIComponent(q), "output=jsonp&callback");
+    return (d.data || []).filter((r) => r.preview).map((r) => ({
+      id: "d" + r.id, title: r.title, artist: r.artist && r.artist.name, cover: r.album && r.album.cover_medium, preview: r.preview
+    }));
+  }
+  // بنسأل مصر وأمريكا ودييزر مع بعض ونجمع النتائج: أحسن تغطية للأغاني العربي والأجنبي
+  async function searchSongs(q) {
+    const jobs = [itunes(q, "EG"), itunes(q, "US"), deezer(q)].map((p) => p.catch(() => []));
+    const [eg, us, dz] = await Promise.all(jobs);
+    const seen = new Set(), out = [];
+    const key = (s) => (s.title + "|" + s.artist).toLowerCase();
+    // نخلّي النتايج متبادلة بين المصادر بدل ما مصدر واحد ياخد كل الأماكن
+    const max = Math.max(eg.length, us.length, dz.length);
+    for (let i = 0; i < max; i++) for (const arr of [eg, us, dz]) {
+      const s = arr[i]; if (!s) continue;
+      const k = key(s); if (seen.has(k)) continue; seen.add(k); out.push(s);
+    }
+    return { list: out.slice(0, 20), failed: !eg.length && !us.length && !dz.length };
+  }
+
+  let picked = null, searchSeq = 0, timer = null;
+  const results = $("results");
+  function renderResults(list, msg) {
+    results.textContent = "";
+    if (msg) { const li = document.createElement("li"); li.className = "empty"; li.textContent = msg; results.appendChild(li); return; }
+    list.forEach((s) => {
+      const li = document.createElement("li"); li.className = "song";
+      const img = new Image(); img.alt = ""; img.src = s.cover || ""; li.appendChild(img);
+      const m = document.createElement("div"); m.className = "meta";
+      const t = document.createElement("strong"); t.textContent = s.title;
+      const a = document.createElement("small"); a.textContent = s.artist || "";
+      m.append(t, a); li.appendChild(m);
+      const p = document.createElement("button"); p.type = "button"; p.className = "icon"; p.textContent = "▶"; p.setAttribute("aria-label", "تشغيل");
+      p.onclick = () => togglePlay(p, s.preview);
+      const c = document.createElement("button"); c.type = "button"; c.className = "pick"; c.textContent = "اختار";
+      c.onclick = () => choose(s);
+      li.append(p, c); results.appendChild(li);
+    });
+  }
+  $("q").addEventListener("input", () => {
+    clearTimeout(timer);
+    const q = $("q").value.trim();
+    if (q.length < 2) { renderResults([], ""); results.textContent = ""; $("spin").hidden = true; return; }
+    timer = setTimeout(async () => {
+      const seq = ++searchSeq; $("spin").hidden = false;
+      const { list, failed } = await searchSongs(q);
+      if (seq !== searchSeq) return;
+      $("spin").hidden = true;
+      renderResults(list, failed ? "مفيش اتصال بخدمة البحث. اتأكد من النت وجرّب تاني." : list.length ? "" : "مفيش نتايج. جرّب اسم تاني أو بالإنجليزي.");
+    }, 400);
+  });
+  function choose(s) {
+    picked = s;
+    $("pickedCover").src = s.cover || ""; $("pickedTitle").textContent = s.title; $("pickedArtist").textContent = s.artist || "";
+    $("picked").hidden = false; results.textContent = ""; $("q").value = "";
+    $("pickedPlay").onclick = () => togglePlay($("pickedPlay"), s.preview);
+  }
+  $("pickedClear").onclick = () => { picked = null; $("picked").hidden = true; audio.pause(); setBtn(activeBtn, false); };
+
+  // ---------- صورة الزائر (بتتصغّر قبل الحفظ) ----------
+  let photoData = "";
+  const clearYou = () => { $("photoImg").hidden = true; };
+  $("photo").addEventListener("change", (e) => {
+    const f = e.target.files[0]; photoData = ""; clearYou();
+    if (!f) return;
+    const r = new FileReader();
+    r.onload = () => {
+      const im = new Image();
+      im.onload = () => {
+        const n = 160, c = document.createElement("canvas"); c.width = c.height = n;
+        const k = Math.max(n / im.width, n / im.height), w = im.width * k, h = im.height * k;
+        c.getContext("2d").drawImage(im, (n - w) / 2, (n - h) / 2, w, h);
+        photoData = c.toDataURL("image/jpeg", 0.8);
+        $("photoImg").src = photoData; $("photoImg").hidden = false;
+      };
+      im.src = r.result;
+    };
+    r.readAsDataURL(f);
+  });
+
+  // ---------- التخزين (Backend + SQLite أو Firebase الاختياري) ----------
+  const fsBase = FB ? "https://firestore.googleapis.com/v1/projects/" + FB.projectId + "/databases/(default)/documents/memories" : "";
+  const sv = (v) => ({ stringValue: String(v || "") });
+  async function saveMemory(m) {
+    if (FB) {
+      const body = { fields: { name: sv(m.name), msg: sv(m.msg), photo: sv(m.photo), songTitle: sv(m.songTitle), songArtist: sv(m.songArtist), songCover: sv(m.songCover), songPreview: sv(m.songPreview), createdAt: { integerValue: String(m.createdAt) } } };
+      const r = await fetch(fsBase + "?key=" + encodeURIComponent(FB.apiKey), { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
+      if (!r.ok) throw new Error("save " + r.status);
+      return;
+    }
+    const r = await fetch(API_BASE, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(m)
+    });
+    const data = await r.json().catch(() => ({}));
+    if (!r.ok) throw new Error(data.error || ("save " + r.status));
+    if (syncChannel) syncChannel.postMessage({ type: "memory-added", memory: data.memory });
+  }
+  async function loadMemories() {
+    if (FB) {
+      const r = await fetch(fsBase + "?pageSize=100&orderBy=createdAt%20desc&key=" + encodeURIComponent(FB.apiKey));
+      if (!r.ok) throw new Error("load " + r.status);
+      const d = await r.json(); const g = (f, k) => (f[k] && (f[k].stringValue || f[k].integerValue)) || "";
+      return (d.documents || []).map((x) => { const f = x.fields || {}; return { name: g(f, "name"), msg: g(f, "msg"), photo: g(f, "photo"), songTitle: g(f, "songTitle"), songArtist: g(f, "songArtist"), songCover: g(f, "songCover"), songPreview: g(f, "songPreview"), createdAt: Number(g(f, "createdAt")) }; });
+    }
+    const r = await fetch(API_BASE, { cache: "no-store" });
+    if (!r.ok) throw new Error("load " + r.status);
+    const d = await r.json();
+    return Array.isArray(d.memories) ? d.memories : [];
+  }
+
+  // ---------- عرض الذكريات ----------
+  const fmt = (t) => t ? new Date(t).toLocaleString("ar-EG", { dateStyle: "medium", timeStyle: "short" }) : "";
+  async function render() {
+    const ul = $("memories"); ul.textContent = "";
+    let list = [];
+    try { list = await loadMemories(); } catch (e) { const li = document.createElement("li"); li.className = "empty err"; li.textContent = FB ? "مقدرتش أحمّل الذكريات. اتأكد من إعدادات Firebase." : "مقدرتش أتصل بالسيرفر. اتأكد إن السيرفر شغال."; ul.appendChild(li); return; }
+    if (!list.length) { const li = document.createElement("li"); li.className = "empty"; li.textContent = "لسه مفيش مشاركات. كن أول واحد 🎈"; ul.appendChild(li); return; }
+    list.forEach((m) => {
+      const li = document.createElement("li"); li.className = "mem";
+      const head = document.createElement("div"); head.className = "mem-head";
+      const av = document.createElement("div"); av.className = "avatar";
+      if (m.photo) { const i = new Image(); i.alt = ""; i.src = m.photo; av.appendChild(i); } else av.textContent = (m.name || "؟").trim().charAt(0) || "؟";
+      const who = document.createElement("div");
+      const n = document.createElement("div"); n.className = "mem-name"; n.textContent = m.name || "صديق";
+      const tm = document.createElement("div"); tm.className = "mem-time"; tm.textContent = fmt(m.createdAt);
+      who.append(n, tm); head.append(av, who); li.appendChild(head);
+      if (m.msg) { const p = document.createElement("p"); p.textContent = m.msg; li.appendChild(p); }
+      if (m.songPreview || m.songTitle) {
+        const row = document.createElement("div"); row.className = "mem-song";
+        const i = new Image(); i.alt = ""; i.src = m.songCover || "";
+        const meta = document.createElement("div"); meta.className = "meta";
+        const t = document.createElement("strong"); t.textContent = m.songTitle || "أغنية مختارة"; const a = document.createElement("small"); a.textContent = m.songArtist || "";
+        meta.append(t, a);
+        row.append(i, meta);
+        if (m.songPreview) {
+          const b = document.createElement("button"); b.type = "button"; b.className = "icon"; b.textContent = "▶"; b.setAttribute("aria-label", "تشغيل");
+          b.onclick = () => togglePlay(b, m.songPreview);
+          row.append(b);
+        }
+        li.appendChild(row);
+      }
+      ul.appendChild(li);
+    });
+  }
+  function status(t, err) { const s = $("status"); s.textContent = t; s.className = "note" + (err ? " err" : ""); }
+
+  $("send").addEventListener("click", async () => {
+    const msg = $("msg").value.trim();
+    if (!msg && !picked) { status("اكتب كلمة أو اختار أغنية الأول.", true); return; }
+    const btn = $("send"); btn.disabled = true; status("بنبعت...");
+    try {
+      await saveMemory({ name: $("name").value.trim(), msg, photo: photoData, songTitle: picked ? picked.title : "", songArtist: picked ? picked.artist : "", songCover: picked ? picked.cover : "", songPreview: picked ? picked.preview : "", createdAt: Date.now() });
+      status("وصلت واتحفظت في قاعدة البيانات! شكراً ليك 💖");
+      $("msg").value = ""; $("name").value = ""; $("photo").value = ""; photoData = ""; clearYou(); $("pickedClear").click();
+      render();
+    } catch (e) { status("حصلت مشكلة في الإرسال. تأكد من تشغيل السيرفر وجرّب تاني.", true); }
+    btn.disabled = false;
+  });
+  $("refresh").addEventListener("click", render);
+  if (syncChannel) {
+    syncChannel.addEventListener("message", () => render());
+  }
+  render();
+})();
+</script>
+</body>
+</html>
